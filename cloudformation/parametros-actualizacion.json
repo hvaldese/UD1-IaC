@@ -1,0 +1,11 @@
+[
+  { "ParameterKey": "ProjectName",      "ParameterValue": "cloudgaming" },
+  { "ParameterKey": "Environment",      "ParameterValue": "dev" },
+  { "ParameterKey": "Owner",            "ParameterValue": "Equipo4" },
+  { "ParameterKey": "Version",          "ParameterValue": "1.1" },
+  { "ParameterKey": "VpcCidr",          "ParameterValue": "10.20.0.0/16" },
+  { "ParameterKey": "PublicSubnetCidr", "ParameterValue": "10.20.1.0/24" },
+  { "ParameterKey": "HttpAllowedCidr",  "ParameterValue": "0.0.0.0/0" },
+  { "ParameterKey": "SshAllowedCidr",   "ParameterValue": "none" },
+  { "ParameterKey": "InstanceType",     "ParameterValue": "t3.micro" }
+]
