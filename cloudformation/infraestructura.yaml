@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  CloudGaming - Equipo 4 - M01 UD1. Infraestructura base de la plataforma de juego
+  remoto: VPC propia, subred publica, Internet Gateway, Security Group, EC2 y S3 privado.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: cloudgaming
+    AllowedPattern: "^[a-z0-9-]{3,20}$"
+    Description: Prefijo de todos los recursos (minusculas, se usa en el nombre del bucket).
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+    Description: Entorno de despliegue.
+
+  Owner:
+    Type: String
+    Default: Equipo4
+    Description: Equipo responsable (etiqueta Owner).
+
+  Version:
+    Type: String
+    Default: "1.0"
+    Description: Version de la infraestructura (la cambiaremos en la actualizacion).
+
+  VpcCidr:
+    Type: String
+    Default: 10.20.0.0/16
+    Description: Rango de direcciones de la VPC.
+
+  PublicSubnetCidr:
+    Type: String
+    Default: 10.20.1.0/24
+    Description: Rango de la subred publica (dentro de la VPC).
+
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.nano, t3.micro, t3.small]
+    Description: Tipos de instancia autorizados en Learner Lab.
+
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: AMI de Amazon Linux 2023, obtenida automaticamente.
