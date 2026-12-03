@@ -284,3 +284,37 @@ Resources:
             Condition:
               Bool:
                 aws:SecureTransport: "false"
+
+#------------------------------------------------
+
+Outputs:
+  VpcId:
+    Description: ID de la VPC
+    Value: !Ref VPC
+  PublicSubnetId:
+    Description: ID de la subred publica
+    Value: !Ref PublicSubnet
+  SubnetAvailabilityZone:
+    Description: Zona de disponibilidad de la subred
+    Value: !GetAtt PublicSubnet.AvailabilityZone
+  SecurityGroupId:
+    Description: ID del Security Group del nodo web
+    Value: !Ref WebSecurityGroup
+  InstanceId:
+    Description: ID de la instancia EC2
+    Value: !Ref WebInstance
+  InstancePublicIp:
+    Description: IP publica de la instancia
+    Value: !GetAtt WebInstance.PublicIp
+  WebUrl:
+    Description: URL del portal de sesion
+    Value: !Sub "http://${WebInstance.PublicDnsName}"
+  BucketName:
+    Description: Nombre del bucket S3 privado
+    Value: !Ref AssetsBucket
+  BucketArn:
+    Description: ARN del bucket S3
+    Value: !GetAtt AssetsBucket.Arn
+  EnvironmentDeployed:
+    Description: Entorno y version desplegados
+    Value: !Sub "${Environment} - v${Version}"
