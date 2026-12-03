@@ -35,6 +35,18 @@ Parameters:
     Type: String
     Default: 10.20.1.0/24
     Description: Rango de la subred publica (dentro de la VPC).
+  
+  HttpAllowedCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: Origen permitido para HTTP (80), el unico puerto expuesto.
+
+  SshAllowedCidr:
+    Type: String
+    Default: none
+    AllowedPattern: "^(none|(\\d{1,3}\\.){3}\\d{1,3}/32)$"
+    ConstraintDescription: "'none' (sin SSH) o una unica IP con /32."
+    Description: "'none' = SSH cerrado. Si hace falta, una sola IP x.x.x.x/32."
 
   InstanceType:
     Type: String
@@ -46,6 +58,10 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
     Description: AMI de Amazon Linux 2023, obtenida automaticamente.
+
+Conditions:
+  EnableSsh: !Not [!Equals [!Ref SshAllowedCidr, "none"]]
+
 Resources:
 
   # ----------------------------- RED -----------------------------
@@ -116,3 +132,45 @@ Resources:
     Properties:
       SubnetId: !Ref PublicSubnet
       RouteTableId: !Ref PublicRouteTable
+
+  # --------------------------- SEGURIDAD ---------------------------
+  WebSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub "sg-${ProjectName}-${Environment}-web"
+      GroupDescription: Nodo de sesion CloudGaming - solo HTTP entrante
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: !Ref HttpAllowedCidr
+          Description: Portal web de sesion (HTTP)
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: Descarga de paquetes (dnf)
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS saliente (repositorios y APIs de AWS)
+      Tags:
+        - { Key: Name, Value: !Sub "sg-${ProjectName}-${Environment}-web" }
+        - { Key: Project, Value: !Ref ProjectName }
+        - { Key: Environment, Value: !Ref Environment }
+        - { Key: Owner, Value: !Ref Owner }
+        - { Key: Version, Value: !Ref Version }
+
+  SshIngressRule:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: EnableSsh
+    Properties:
+      GroupId: !Ref WebSecurityGroup
+      IpProtocol: tcp
+      FromPort: 22
+      ToPort: 22
+      CidrIp: !Ref SshAllowedCidr
+      Description: SSH de administracion desde una unica IP
