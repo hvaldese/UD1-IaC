@@ -142,7 +142,7 @@ Resources:
   WebSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupName: !Sub "sg-${ProjectName}-${Environment}-web"
+      GroupName: !Sub "${ProjectName}-${Environment}-web-sg"
       GroupDescription: Nodo de sesion CloudGaming - solo HTTP entrante
       VpcId: !Ref VPC
       SecurityGroupIngress:
