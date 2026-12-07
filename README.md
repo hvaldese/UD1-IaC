@@ -1,3 +1,14 @@
+# CloudGaming · Plataforma de juego remoto · Equipo 4
+
+Repositorio único del proyecto transversal, con una carpeta por unidad didáctica:
+
+| Unidad | Contenido | Dónde |
+|---|---|---|
+| UD1 · Infraestructura como código | Plantilla CloudFormation: VPC, Security Group, EC2 y S3 | Esta raíz: `cloudformation/`, `documentacion/`, `evidencias/` (instrucciones a continuación) |
+| UD2 · Mensajería asíncrona | Topic SNS, colas SQS con filtros, DLQ y CloudWatch | Carpeta [`UD2-Mensajeria/`](UD2-Mensajeria/) |
+
+---
+
 # UD1-IaC · CloudGaming: infraestructura base con AWS CloudFormation
 
 **Módulo:** 5164 – Despliegue de servicios administrados en la nube · **UD1:** Infraestructura como código · **RA1**
